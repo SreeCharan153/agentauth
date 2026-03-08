@@ -264,6 +264,62 @@ agentauth
 ```
 
 ---
+## Architecture & Design Decisions
+
+### 1. API Keys Are Hashed
+API keys are stored using bcrypt instead of plain text.
+
+Reason:
+If the database is compromised, attackers cannot recover usable API keys.
+
+Tradeoff:
+Hash verification requires computation, but significantly improves security.
+
+---
+
+### 2. JWT for Stateless Authentication
+JWT tokens are used after API key verification.
+
+Reason:
+Stateless authentication avoids database lookups on every request.
+
+Benefit:
+Improves scalability and simplifies horizontal scaling.
+
+---
+
+### 3. RBAC Authorization Layer
+Permissions are stored in a dedicated `permissions` table.
+
+Reason:
+Authentication alone is not sufficient — agents must also be restricted
+to specific capabilities.
+
+Example:
+WeatherBot → read_weather
+
+Benefit:
+Allows fine-grained access control for future APIs.
+
+---
+
+### 4. Database-Generated UUIDs
+Primary keys use `gen_random_uuid()`.
+
+Reason:
+Avoids collisions and allows distributed systems to generate IDs safely.
+
+Benefit:
+Better suited for microservice architectures than incremental IDs.
+
+---
+
+### 5. Database-Managed Timestamps
+`created_at` fields use `DEFAULT CURRENT_TIMESTAMP`.
+
+Reason:
+Ensures consistent timestamps regardless of application logic.
+
 
 # Setup Instructions
 
