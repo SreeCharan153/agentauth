@@ -321,6 +321,3 @@ Possible upgrades to evolve AgentAuth into a production-grade system:
 # License
 
 MIT License
-
----
-
